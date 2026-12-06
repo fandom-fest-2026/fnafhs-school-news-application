@@ -1,0 +1,553 @@
+@media (max-width: 1180px) {
+  .header-inner {
+    gap: 18px;
+    padding: 18px 25px;
+  }
+  .header-inner nav {
+    gap: 14px;
+    font-size: 12px;
+  }
+  .brand strong {
+    font-size: 25px;
+  }
+  .account-actions {
+    gap: 8px;
+  }
+  .account-actions .button {
+    font-size: 12px;
+    padding: 9px 12px;
+  }
+  .school-hero {
+    padding: 60px 35px;
+  }
+  .hero-art {
+    height: 390px;
+  }
+  .hero-freddy {
+    height: 375px;
+  }
+  .hero-meg {
+    height: 240px;
+  }
+  .contribute-banner {
+    margin-inline: 30px;
+  }
+  .feedback-banner {
+    margin-inline: 25px;
+  }
+  .grid.four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1050px) {
+  .header-inner {
+    justify-content: space-between;
+    position: relative;
+  }
+  .menu-toggle {
+    display: block;
+    order: 4;
+    border: 1px solid #a37bc8;
+    background: #ffffff0c;
+    color: var(--yellow);
+    border-radius: 12px;
+    width: 43px;
+    height: 43px;
+    font-size: 24px;
+  }
+  .account-actions {
+    margin-left: auto;
+  }
+  .header-inner nav {
+    display: none;
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    top: calc(100% + 12px);
+    max-height: calc(100dvh - 120px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 22px;
+    background: #32136e;
+    border: 1px solid #ad84d6;
+    border-radius: 18px;
+    box-shadow: 0 20px 50px #11052b66;
+    align-items: stretch;
+    text-align: left;
+    justify-content: flex-start;
+    gap: 2px;
+    font-size: 15px;
+  }
+  .header-inner nav.open {
+    display: flex;
+    flex-direction: column;
+  }
+  .header-inner nav > a {
+    padding: 12px 15px;
+  }
+  .header-inner nav details {
+    padding: 0 15px;
+  }
+  .nav-dropdown {
+    position: static;
+    min-width: 0;
+    box-shadow: none;
+    padding: 8px;
+    margin: 5px 0 12px;
+  }
+  .grid.three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hero-copy h1 {
+    font-size: 64px;
+  }
+  .hero-orbit {
+    width: 280px;
+    height: 280px;
+  }
+  .hero-sticker {
+    font-size: 21px;
+    padding: 17px;
+    right: 0;
+  }
+  .contribute-banner {
+    gap: 24px;
+    padding: 30px;
+  }
+  .contribute-banner > span {
+    display: none;
+  }
+  .feedback-banner {
+    gap: 20px;
+  }
+  .feedback-banner .button {
+    font-size: 13px;
+    padding: 12px 18px;
+  }
+  .profile-layout {
+    gap: 30px;
+    grid-template-columns: minmax(280px, 0.9fr) 1.1fr;
+  }
+  .profile-form .form-row {
+    grid-template-columns: 1fr;
+  }
+  .band-logo-placeholder {
+    font-size: 110px;
+    height: 220px;
+  }
+  .department-big-icon {
+    font-size: 115px;
+  }
+}
+@media (max-width: 760px) {
+  .topline > span:last-child {
+    display: none;
+  }
+  .topline {
+    justify-content: center;
+    font-size: 9px;
+    padding: 9px 15px;
+  }
+  .school-hero {
+    grid-template-columns: 1fr 1fr;
+    padding: 50px 25px;
+    min-height: 480px;
+  }
+  .hero-copy h1 {
+    font-size: 54px;
+  }
+  .hero-copy > p {
+    font-size: 15px;
+  }
+  .hero-copy .actions {
+    gap: 12px;
+  }
+  .hero-copy .button {
+    font-size: 13px;
+    padding: 12px 15px;
+  }
+  .hero-art {
+    height: 320px;
+  }
+  .hero-freddy {
+    height: 300px;
+    width: 90%;
+    left: -10%;
+  }
+  .hero-meg {
+    height: 190px;
+    width: 60%;
+    right: -15px;
+  }
+  .hero-sticker {
+    top: 0;
+    font-size: 17px;
+    padding: 14px;
+  }
+  .hero-orbit {
+    width: 210px;
+    height: 210px;
+  }
+  .hero-star {
+    font-size: 35px;
+  }
+  .hero-note {
+    font-size: 11px;
+  }
+  .page {
+    padding: 45px 24px 55px;
+  }
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .section-heading > .button {
+    margin-top: 0;
+  }
+  .split-hero {
+    gap: 20px;
+  }
+  .split-hero h1 {
+    font-size: 52px;
+  }
+  .house-portrait {
+    height: 270px;
+  }
+  .grid.two {
+    grid-template-columns: 1fr;
+  }
+  .contribute-banner {
+    flex-wrap: wrap;
+    margin-inline: 24px;
+  }
+  .feedback-banner {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 35px 0;
+  }
+  .site-footer {
+    gap: 20px;
+    padding: 30px 25px;
+  }
+  .site-footer > div {
+    flex-wrap: wrap;
+  }
+  .site-footer > p {
+    flex-basis: 50%;
+  }
+  .profile-layout {
+    display: block;
+  }
+  .profile-form {
+    display: none !important;
+  }
+  .editing-profile .profile-form {
+    display: grid !important;
+  }
+  .editing-profile .credential-wrap {
+    display: none;
+  }
+  .profile-layout > .paper.form {
+    margin-top: 30px;
+  }
+  .band-invitation {
+    flex-wrap: wrap;
+    padding: 25px;
+    gap: 20px;
+  }
+  .band-invitation > div {
+    min-width: 200px;
+  }
+  .band-invitation > b {
+    width: 100%;
+  }
+  .band-logo-placeholder {
+    height: 190px;
+    font-size: 100px;
+  }
+  .manage-row {
+    flex-wrap: wrap;
+  }
+  .prose {
+    padding: 28px;
+  }
+  .gallery-card img,
+  .video-cover {
+    height: 220px;
+  }
+  .house-art {
+    height: 215px;
+  }
+}
+@media (max-width: 520px) {
+  h1 {
+    font-size: 49px;
+  }
+  h2 {
+    font-size: 28px;
+  }
+  .header-inner {
+    padding: 14px 18px;
+    gap: 13px;
+  }
+  .brand-mark {
+    width: 37px;
+    height: 37px;
+    font-size: 24px;
+  }
+  .brand {
+    gap: 9px;
+  }
+  .brand strong {
+    font-size: 24px;
+  }
+  .brand small {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+  .account-actions .button {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+  .account-actions > .text-button {
+    font-size: 11px;
+    padding: 5px 0;
+  }
+  .menu-toggle {
+    width: 38px;
+    height: 38px;
+    font-size: 21px;
+  }
+  .header-inner nav {
+    left: 14px;
+    right: 14px;
+  }
+  .school-hero {
+    grid-template-columns: 1fr;
+    padding: 42px 23px 20px;
+    gap: 10px;
+  }
+  .hero-copy h1 {
+    font-size: 61px;
+  }
+  .hero-copy .eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.1px;
+  }
+  .hero-art {
+    width: 100%;
+    max-width: 360px;
+    justify-self: center;
+    height: 310px;
+  }
+  .hero-freddy {
+    left: 7%;
+    width: 75%;
+    height: 310px;
+  }
+  .hero-meg {
+    height: 210px;
+    width: 47%;
+    right: 0;
+  }
+  .hero-orbit {
+    width: 280px;
+    height: 280px;
+  }
+  .hero-sticker {
+    right: 5px;
+    top: 10px;
+  }
+  .hero-copy > p {
+    font-size: 15px;
+  }
+  .hero-note {
+    margin-top: 20px;
+  }
+  .ticker {
+    font-size: 10px;
+    padding: 13px;
+  }
+  .page {
+    padding: 38px 20px 50px;
+  }
+  .grid.three,
+  .grid.four {
+    grid-template-columns: 1fr;
+  }
+  .space-card,
+  .department-card {
+    padding: 27px;
+  }
+  .section-heading {
+    gap: 12px;
+  }
+  .section-heading .lead,
+  .lead {
+    font-size: 17px;
+  }
+  .section-heading .button {
+    align-self: flex-start;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  .paper.form {
+    padding: 25px 22px;
+  }
+  .filter-bar {
+    align-items: stretch;
+    gap: 15px;
+  }
+  .filter-bar > label {
+    flex: 1;
+    min-width: 100% !important;
+  }
+  .input-action {
+    flex-wrap: wrap;
+  }
+  .input-action > input {
+    flex-basis: 100%;
+  }
+  .filter-bar .input-action {
+    flex-wrap: nowrap;
+  }
+  .filter-bar .input-action > input {
+    flex-basis: auto;
+  }
+  .filter-bar label {
+    font-size: 12px;
+  }
+  .category-chips {
+    gap: 7px;
+  }
+  .chips > button {
+    font-size: 12px;
+    padding: 9px 13px;
+  }
+  .pagination {
+    gap: 12px;
+  }
+  .pagination .button {
+    padding: 10px 15px;
+    font-size: 12px;
+  }
+  .pagination span {
+    font-size: 11px;
+  }
+  .contribute-banner {
+    margin-inline: 20px;
+    padding: 27px;
+    gap: 15px;
+  }
+  .contribute-banner h2 {
+    font-size: 26px;
+  }
+  .feedback-banner {
+    margin-inline: 20px;
+  }
+  .feedback-banner h2 {
+    font-size: 24px;
+  }
+  .site-footer > div {
+    gap: 20px;
+    width: 100%;
+  }
+  .site-footer > p {
+    font-size: 12px;
+  }
+  .split-hero {
+    grid-template-columns: 1fr;
+    padding: 30px 0 40px;
+    gap: 20px;
+  }
+  .split-hero h1 {
+    font-size: 58px;
+  }
+  .house-portrait {
+    height: 280px;
+    order: 2;
+  }
+  .house-art {
+    height: 260px;
+  }
+  .character-card > img {
+    height: 230px;
+  }
+  .band-logo-placeholder {
+    height: 210px;
+    aspect-ratio: 1;
+    justify-self: center;
+  }
+  .band-logo {
+    height: 240px;
+  }
+  .department-big-icon {
+    font-size: 100px;
+  }
+  .app-dialog {
+    max-height: 90dvh;
+    border-radius: 17px;
+    width: calc(100vw - 26px);
+  }
+  .app-dialog > header {
+    padding: 21px 20px;
+  }
+  .app-dialog h2 {
+    font-size: 27px;
+  }
+  .dialog-body {
+    padding: 24px 20px;
+  }
+  .form-actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .form-actions .button {
+    width: 100%;
+  }
+  .form {
+    gap: 20px;
+  }
+  .request-row {
+    flex-wrap: wrap;
+  }
+  .request-row p {
+    flex-basis: 100%;
+  }
+  .gallery-card img,
+  .video-cover {
+    height: 280px;
+  }
+  .credential-wrap {
+    max-width: 430px;
+  }
+  .credential {
+    min-height: 565px;
+  }
+  .credential > strong {
+    font-size: 28px;
+  }
+  .credential-bio {
+    font-size: 12px;
+  }
+  .management-panel {
+    padding: 25px 22px;
+  }
+  .prose {
+    padding: 26px;
+  }
+  .empty {
+    padding: 40px 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
