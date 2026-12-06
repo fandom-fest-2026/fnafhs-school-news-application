@@ -78,6 +78,10 @@ async function download() {
     exporting.value = false
   }
 }
+function reloadProfile() {
+  void mine.reload()
+  void houses.reload()
+}
 </script>
 <template>
   <section class="page">
@@ -97,10 +101,7 @@ async function download() {
     <LoadState
       :loading="mine.loading.value || houses.loading.value"
       :error="mine.error.value || houses.error.value"
-      @retry="
-        mine.reload()
-        houses.reload()
-      "
+      @retry="reloadProfile"
       ><div v-if="mine.data.value" class="profile-layout" :class="{ 'editing-profile': editing }">
         <div class="credential-wrap">
           <button

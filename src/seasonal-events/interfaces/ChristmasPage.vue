@@ -18,6 +18,10 @@ const categories = computed(() => [...new Set(media.value.map((item) => item.cat
 const filtered = computed(() =>
   media.value.filter((item) => !category.value || item.category === category.value),
 )
+function chooseMode(value: 'photos' | 'videos') {
+  mode.value = value
+  category.value = ''
+}
 </script>
 <template>
   <section class="page christmas-page">
@@ -26,21 +30,9 @@ const filtered = computed(() =>
     <p class="lead">Personajes, encuentros y momentos que hacen especial a nuestra comunidad.</p>
     <LoadState :loading="loading" :error="error" @retry="reload"
       ><div class="chips">
-        <button
-          :class="{ selected: mode === 'photos' }"
-          @click="
-            mode = 'photos'
-            category = ''
-          "
-        >
+        <button :class="{ selected: mode === 'photos' }" @click="chooseMode('photos')">
           Galería de fotos</button
-        ><button
-          :class="{ selected: mode === 'videos' }"
-          @click="
-            mode = 'videos'
-            category = ''
-          "
-        >
+        ><button :class="{ selected: mode === 'videos' }" @click="chooseMode('videos')">
           Videos de la comunidad
         </button>
       </div>

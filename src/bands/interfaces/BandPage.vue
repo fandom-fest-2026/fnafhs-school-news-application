@@ -67,6 +67,14 @@ async function remove() {
     busy.value = false
   }
 }
+function reloadBand() {
+  void band.reload()
+  void catalog.reload()
+}
+function bandSaved() {
+  editing.value = false
+  void band.reload()
+}
 </script>
 <template>
   <section class="page">
@@ -74,10 +82,7 @@ async function remove() {
     ><LoadState
       :loading="band.loading.value || catalog.loading.value"
       :error="band.error.value || catalog.error.value"
-      @retry="
-        band.reload()
-        catalog.reload()
-      "
+      @retry="reloadBand"
       ><template v-if="band.data.value"
         ><div class="split-hero">
           <div>
@@ -217,10 +222,7 @@ async function remove() {
           :band="band.data.value"
           :catalog="catalog.data.value"
           @close="editing = false"
-          @saved="
-            editing = false
-            band.reload()
-          " /></template
+          @saved="bandSaved" /></template
     ></LoadState>
   </section>
 </template>

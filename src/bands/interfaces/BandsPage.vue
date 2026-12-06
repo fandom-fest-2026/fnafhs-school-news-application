@@ -36,6 +36,10 @@ function saved(band: Band) {
   showForm.value = false
   void router.push('/bandas/' + band.id)
 }
+function reloadBands() {
+  void bands.reload()
+  void catalog.reload()
+}
 </script>
 <template>
   <section class="page">
@@ -63,10 +67,7 @@ function saved(band: Band) {
     <LoadState
       :loading="bands.loading.value || catalog.loading.value"
       :error="bands.error.value || catalog.error.value"
-      @retry="
-        bands.reload()
-        catalog.reload()
-      "
+      @retry="reloadBands"
       ><div v-if="filtered.length" class="grid three">
         <RouterLink
           v-for="band in filtered"
