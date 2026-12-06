@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/fandom-fest-2026/fnafhs-school-news",
+  "commit": "8e85db6",
+  "reused": ["personajes/*.png", "TEAM_LIST", "ROLE_GROUPS", "DEPTS", "navidad2026.js:DATA"],
+  "excluded": ["config.js", "backup_supabase", "credentials", "database rows"],
+  "notice": "Los recursos conservan la autoría y permisos del proyecto original; no se concede una licencia nueva."
+}
