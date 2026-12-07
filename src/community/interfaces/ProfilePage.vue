@@ -107,6 +107,13 @@ function reloadProfile() {
           <button
             type="button"
             class="credential"
+            :style="{
+              '--team': primary?.color || '#7b2ff7',
+              '--team2':
+                houses.data.value.find((h) => h.key === form.houseKeys[1])?.color ||
+                primary?.color ||
+                '#d6249f',
+            }"
             :class="{ reversed }"
             :aria-pressed="reversed"
             aria-label="Dar la vuelta a mi credencial"

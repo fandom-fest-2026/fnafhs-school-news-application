@@ -14,7 +14,12 @@ const house = computed(() => data.value.find((h) => h.slug === route.params.slug
     <LoadState :loading="loading" :error="error" @retry="reload"
       ><template v-if="route.params.slug"
         ><RouterLink class="text-link" to="/equipos">← Todas las casas</RouterLink>
-        <div v-if="house" class="house-detail">
+        <div
+          v-if="house"
+          class="house-detail"
+          :data-house="house.key"
+          :style="{ '--house-color': house.color }"
+        >
           <div class="split-hero" :style="{ '--house-color': house.color }">
             <div>
               <span class="eyebrow">EQUIPOS HS · TU CASA EN EL CAMPUS</span>
@@ -61,6 +66,7 @@ const house = computed(() => data.value.find((h) => h.slug === route.params.slug
             :key="item.key"
             :to="'/equipos/' + item.slug"
             class="paper house-card"
+            :data-house="item.key"
             :style="{ '--house-color': item.color }"
             ><div class="house-art">
               <img :src="asset(item.image)" :alt="item.name" loading="lazy" /><span>✦</span>

@@ -81,7 +81,7 @@ function assign() {
 }
 </script>
 <template>
-  <section class="page">
+  <section class="page departments-page" :data-department="department?.legacyView">
     <LoadState
       :loading="departments.loading.value"
       :error="departments.error.value"
@@ -230,6 +230,7 @@ function assign() {
             :key="item.slug"
             :to="'/departamentos/' + item.slug"
             class="paper department-card"
+            :data-department="item.legacyView"
             ><span class="space-icon">{{ item.icon }}</span
             ><span class="card-kicker">{{
               item.joinMode === 'request' ? 'Club escolar' : 'Equipo del colegio'

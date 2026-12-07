@@ -82,11 +82,15 @@ function reloadBands() {
               loading="lazy"
               referrerpolicy="no-referrer"
             /><span v-else>♫</span
-            ><b class="pill">{{
-              band.isOpen && band.members.length < band.maxMembers
-                ? 'Reclutando'
-                : 'Completa / cerrada'
-            }}</b>
+            ><b
+              class="pill"
+              :class="{ 'is-closed': !band.isOpen || band.members.length >= band.maxMembers }"
+              >{{
+                band.isOpen && band.members.length < band.maxMembers
+                  ? 'Reclutando'
+                  : 'Completa / cerrada'
+              }}</b
+            >
           </div>
           <div class="band-card-body">
             <span class="card-kicker"

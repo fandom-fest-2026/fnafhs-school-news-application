@@ -9,16 +9,20 @@ export async function downloadCredential(profile: Profile, houses: House[], reve
   if (!context) throw new Error('Tu navegador no permite generar la imagen.')
   await document.fonts.ready
   const ctx = context,
-    house = houses.find((h) => h.key === profile.houseKeys[0])
-  ctx.fillStyle = '#1f0b52'
+    house = houses.find((h) => h.key === profile.houseKeys[0]),
+    palette = getComputedStyle(document.documentElement),
+    navy = palette.getPropertyValue('--navy').trim() || '#1f0b52',
+    yellow = palette.getPropertyValue('--yellow').trim() || '#ffd23a'
+  ctx.fillStyle = navy
   ctx.fillRect(0, 0, 720, 1040)
-  const gradient = ctx.createLinearGradient(0, 0, 720, 1040)
-  gradient.addColorStop(0, house?.color || '#8052da')
-  gradient.addColorStop(1, '#3c176e')
+  const gradient = ctx.createRadialGradient(360, 110, 0, 360, 110, 1100)
+  gradient.addColorStop(0, house?.color || '#7b2ff7')
+  gradient.addColorStop(0.68, '#12063a')
+  gradient.addColorStop(1, '#12063a')
   ctx.fillStyle = gradient
   ctx.fillRect(16, 110, 688, 914)
   ctx.textAlign = 'center'
-  ctx.fillStyle = '#ffd23a'
+  ctx.fillStyle = yellow
   ctx.font = '600 22px Fredoka, sans-serif'
   ctx.fillText('FNAFHS HIGH SCHOOL', 360, 62)
   const lines = (text: string, y: number, size: number, width: number, maximum = 5) => {

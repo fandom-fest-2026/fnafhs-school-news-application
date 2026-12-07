@@ -59,7 +59,7 @@ const spaces = [
     ★ UN COLEGIO, MUCHAS VOCES <span>♫</span> HISTORIAS QUE NOS UNEN <span>✦</span> TU COMUNIDAD
     FNAFHS <span>♫</span> UN COLEGIO, MUCHAS VOCES
   </div>
-  <section class="page">
+  <section class="page campus-hub">
     <div class="section-heading">
       <div>
         <span class="eyebrow">Hay un lugar para cada talento</span>
