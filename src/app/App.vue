@@ -2,7 +2,7 @@
 import { ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { session, signOut } from '../identity-and-access/application/session'
-import { categories } from '../editorial/domain/models'
+import SectionsMenu from '../editorial/interfaces/SectionsMenu.vue'
 import { errorMessage } from '../shared/infrastructure/http'
 const route = useRoute(),
   router = useRouter(),
@@ -61,22 +61,13 @@ function focusMain() {
         @keydown.esc="menu = false"
       >
         <RouterLink to="/colegio">Colegio</RouterLink>
-        <details>
-          <summary>Secciones</summary>
-          <div class="nav-dropdown">
-            <RouterLink to="/periodico">Periódico escolar</RouterLink
-            ><RouterLink
-              v-for="(label, key) in categories"
-              :key="key"
-              :to="{ path: '/periodico', query: { categoria: key } }"
-              >{{ label }}</RouterLink
-            >
-          </div>
-        </details>
+        <SectionsMenu :navigation-open="menu" />
         <RouterLink to="/equipos">Equipos HS</RouterLink
         ><RouterLink to="/departamentos">Departamentos</RouterLink
-        ><RouterLink to="/bandas">Bandas</RouterLink
-        ><RouterLink to="/navidad" class="christmas-link">Navidad ✦</RouterLink>
+        ><RouterLink to="/bandas">Bandas</RouterLink><RouterLink to="/kiosko">Kiosko</RouterLink
+        ><RouterLink to="/navidad" class="christmas-link"
+          >Navidad <span aria-hidden="true">🔒</span></RouterLink
+        >
       </nav>
       <div class="account-actions">
         <RouterLink v-if="!session.actor" class="button quiet small" to="/entrar"

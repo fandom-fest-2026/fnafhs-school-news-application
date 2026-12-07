@@ -13,6 +13,12 @@ const profile = {
   favoriteCharacterKey: 'puppet',
   avatarUrl: null,
 }
+const kioskShops = Array.from({ length: 4 }, (_, index) => ({
+  slug: 'tienda-0' + (index + 1),
+  name: 'Tienda 0' + (index + 1),
+  description: 'Un espacio provisional para la comunidad.',
+  isPlaceholder: true,
+}))
 async function mocks(page: Page) {
   await page.route('**/fonts.googleapis.com/**', (route) => route.abort())
   await page.route('**/fonts.gstatic.com/**', (route) => route.abort())
@@ -66,7 +72,22 @@ async function mocks(page: Page) {
     else if (pathname === '/bands' && method === 'POST')
       return route.fulfill({ status: 409, json: { title: 'Ya perteneces a una banda.' } })
     else if (pathname === '/bands') result = { items: [], offset: 0, limit: 20 }
-    else if (pathname === '/specials/christmas') result = christmas
+    else if (pathname === '/kiosk/shops') result = kioskShops
+    else if (pathname.startsWith('/kiosk/shops/')) {
+      const shop = kioskShops.find((item) => item.slug === pathname.split('/').at(-1))
+      if (!shop) return route.fulfill({ status: 404, json: { title: 'No se encontró la tienda.' } })
+      result = { shop, items: [] }
+    } else if (pathname === '/specials/christmas/status')
+      result = {
+        slug: 'navidad-2026',
+        isLocked: true,
+        message: 'Estamos preparando el especial de Navidad. Vuelve más adelante.',
+      }
+    else if (pathname === '/specials/christmas')
+      return route.fulfill({
+        status: 423,
+        json: { title: 'El especial de Navidad está bloqueado.' },
+      })
     else if (pathname === '/articles' && method === 'POST')
       result = { ...article, ...body, status: 'pending' }
     else if (pathname.startsWith('/articles/111')) result = article
@@ -174,7 +195,7 @@ test('credential flips, downloads a PNG and stays alone on mobile', async ({ pag
     true,
   )
 })
-test('mobile menu and gallery stay within the viewport', async ({ page }) => {
+test('mobile menu and locked Christmas stay within the viewport', async ({ page }) => {
   await mocks(page)
   await page.setViewportSize({ width: 360, height: 800 })
   await page.goto('/#/colegio')
@@ -189,14 +210,100 @@ test('mobile menu and gallery stay within the viewport', async ({ page }) => {
     true,
   )
   await page.goto('/#/navidad')
-  await expect(page.getByRole('button', { name: 'Ver imagen', exact: false }).first()).toBeVisible()
-  await page.getByRole('button', { name: 'Videos de la comunidad' }).click()
-  await expect(
-    page.getByRole('button', { name: 'Reproducir video', exact: false }).first(),
-  ).toBeVisible()
+  await expect(page.getByRole('heading', { name: /Una sorpresa/ })).toBeVisible()
+  await expect(page.locator('.christmas-locked img, .christmas-locked video')).toHaveCount(0)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
     true,
   )
+})
+
+test('Sections follows hover, keyboard and navigation instead of remaining open', async ({
+  page,
+}) => {
+  await mocks(page)
+  await page.goto('/#/colegio')
+  const trigger = page.getByRole('button', { name: 'Secciones', exact: true })
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+  await trigger.hover()
+  await expect(page.locator('#sections-links')).toBeVisible()
+  await page.getByRole('heading', { level: 1 }).hover()
+  await expect(page.locator('#sections-links')).toHaveCount(0)
+  await trigger.focus()
+  await trigger.press('ArrowDown')
+  await expect(
+    page.locator('#sections-links').getByRole('link', { name: 'Periódico escolar', exact: true }),
+  ).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(trigger).toBeFocused()
+  await expect(page.locator('#sections-links')).toHaveCount(0)
+  await trigger.hover()
+  await page.locator('#sections-links').getByRole('link', { name: 'Noticias', exact: true }).click()
+  await expect(page).toHaveURL(/categoria=noticia/)
+  await expect(page.locator('#sections-links')).toHaveCount(0)
+})
+
+test('Sections can be opened by tapping on mobile and closes after choosing a section', async ({
+  page,
+}) => {
+  await mocks(page)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/#/colegio')
+  await page.getByRole('button', { name: 'Abrir menú' }).click()
+  await page.getByRole('button', { name: 'Secciones', exact: true }).click()
+  await page.locator('#sections-links').getByRole('link', { name: 'Rumores', exact: true }).click()
+  await expect(page).toHaveURL(/categoria=rumor/)
+  await expect(page.getByRole('button', { name: 'Abrir menú' })).toHaveAttribute(
+    'aria-expanded',
+    'false',
+  )
+})
+
+test('Kiosko uses three columns, grows into another row and opens empty catalogs', async ({
+  page,
+}) => {
+  await mocks(page)
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.goto('/#/kiosko')
+  const cards = page.locator('.kiosk-grid > .kiosk-shop')
+  await expect(cards).toHaveCount(4)
+  const boxes = await cards.evaluateAll((elements) =>
+    elements.map((element) => {
+      const r = element.getBoundingClientRect()
+      return { x: r.x, y: r.y, width: r.width, height: r.height }
+    }),
+  )
+  expect(boxes[0]!.y).toBe(boxes[1]!.y)
+  expect(boxes[1]!.y).toBe(boxes[2]!.y)
+  expect(boxes[3]!.y).toBeGreaterThan(boxes[0]!.y)
+  expect(boxes[0]!.width).toBeGreaterThan(boxes[0]!.height)
+  await page.screenshot({ path: 'test-results/kiosk-desktop.png', fullPage: true })
+  await cards.first().click()
+  await expect(page).toHaveURL(/kiosko\/tienda-01/)
+  await expect(page.getByRole('heading', { name: 'Este catálogo aún está vacío' })).toBeVisible()
+  await page.getByRole('link', { name: 'Todas las tiendas' }).click()
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(cards.first()).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true,
+  )
+})
+
+test('Christmas does not fetch or render media while locked, including when availability fails', async ({
+  page,
+}) => {
+  const calls = await mocks(page)
+  await page.goto('/#/navidad')
+  await expect(page.getByRole('heading', { name: /Una sorpresa/ })).toBeVisible()
+  await expect(page.locator('main img, main video')).toHaveCount(0)
+  expect(calls.filter((call) => call.path === '/specials/christmas')).toHaveLength(0)
+  await page.screenshot({ path: 'test-results/christmas-locked.png', fullPage: true })
+  await page.route('**/specials/christmas/status', (route) =>
+    route.fulfill({ status: 500, json: { title: 'Error de prueba' } }),
+  )
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Volver a comprobar' })).toBeVisible()
+  await expect(page.locator('main img, main video')).toHaveCount(0)
+  expect(calls.filter((call) => call.path === '/specials/christmas')).toHaveLength(0)
 })
 
 test('local frontend consumes real API catalogs without Supabase', async ({ page }) => {

@@ -40,7 +40,7 @@ npm run dev
 
 Entra en [http://127.0.0.1:5173](http://127.0.0.1:5173). La API escucha en `http://127.0.0.1:5080`. El puerto del frontend es fijo para que coincida con CORS; no cambia silenciosamente a otro puerto.
 
-El modo local de la API usa almacenamiento temporal vacío. Los catálogos, las casas, los personajes, los departamentos y la galería funcionan sin cuentas. Publicar, editar el perfil y gestionar bandas requieren una cuenta de un proyecto Supabase de pruebas configurado **en la API**. El acceso devuelve 503 mientras ese proveedor no esté configurado. No hay usuario ni contraseña de demostración, bypass de autenticación ni datos de producción importados.
+El modo local de la API usa almacenamiento temporal vacío. Los catálogos, las casas, los personajes, los departamentos y Kiosko funcionan sin cuentas; Navidad permanece bloqueada. Publicar, editar el perfil y gestionar bandas requieren una cuenta de un proyecto Supabase de pruebas configurado **en la API**. El acceso devuelve 503 mientras ese proveedor no esté configurado. No hay usuario ni contraseña de demostración, bypass de autenticación ni datos de producción importados.
 
 ## Qué está conectado
 
@@ -56,12 +56,23 @@ El modo local de la API usa almacenamiento temporal vacío. Los catálogos, las 
 | Credencial            | Frente y reverso, PNG local y vista móvil con edición separada                                       |
 | Bandas                | Catálogo de géneros y 64 roles, creación, edición, solicitud, revisión, salida y disolución          |
 | Departamentos         | Catálogo de siete clubes, solicitudes, revisión administrativa y equipos por designación             |
-| Navidad               | Galería original de 38 imágenes y 21 videos, sin reproducción automática                             |
+| Kiosko                | Tiendas en tres columnas y filas automáticas; tres espacios provisionales con catálogo vacío         |
+| Navidad               | Candado y contenido bloqueado por defecto; no se cargan imágenes ni videos                           |
 | Comentarios y mejoras | Enlace de participación visible antes del pie; abre una propuesta en GitHub por decisión del usuario |
 
 El formulario de banda no se cierra al pulsar el fondo. Cerrar con X, Escape o cambiar de página comprueba si hay cambios y pide descartarlos. Los errores de API conservan el formulario. Género es un selector real; el instrumento se habilita después de elegir la familia de rol. Pegar y copiar se ejecutan solo al pulsar sus botones, con alternativa manual si el navegador no concede acceso al portapapeles.
 
 La exportación PNG se genera en el navegador y contiene nombre, biografía, casa, personaje e identificador corto. No es una credencial de acceso. Usa ilustraciones locales y no descarga ni incorpora automáticamente fotografías externas a la imagen exportada. Ten en cuenta los datos que incluyes antes de compartirla.
+
+## Menú, Kiosko y Navidad
+
+Secciones se abre al pasar el puntero en escritorio y se cierra al salir, navegar, pulsar Escape o tocar fuera. En móvil se abre por toque; con teclado admite Enter/Espacio y flecha abajo para entrar en los enlaces. No mantiene el despliegue abierto al cambiar de sección.
+
+Kiosko es un contexto independiente. En escritorio muestra tres tiendas por fila y añade filas automáticamente; en tablet y móvil se adapta a dos y una columnas. Los nombres Tienda 01–03 son provisionales y no representan comerciantes reales. Cada tarjeta abre su catálogo, actualmente vacío. No hay productos, precios, compras ni pagos.
+
+Navidad muestra una pantalla con candado. La aplicación consulta únicamente su disponibilidad y no monta la galería mientras está bloqueada. Si la API falla o no confirma explícitamente su apertura, sigue cerrada. El backend también responde 423 al intentar consultar los medios cerrados. No existe contraseña ni fecha de apertura inventada. La habilitación futura corresponde a la configuración del servidor, no al navegador.
+
+Después de actualizar estos cambios hay que reiniciar el backend para cargar las rutas nuevas y recargar el frontend.
 
 ## Límites de esta migración
 
@@ -94,7 +105,8 @@ src/
   community/              # Casas, perfil y credencial
   bands/                  # Bandas y roles
   departments/            # Clubes y participación
-  seasonal-events/        # Galería de temporada
+  kiosk/                  # Directorio de tiendas y catálogos
+  seasonal-events/        # Disponibilidad y galería de temporada
   shared/                 # Transporte HTTP, estados de carga, modal y estilos
 tests/
   unit/                   # Transporte, dependencias y selección de roles
