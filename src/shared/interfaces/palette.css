@@ -1,0 +1,43 @@
+/* Colors copied from fnafhs-school-news/fnafhs-theme.css at 8e85db6.
+   Keep the original palette; component geometry remains in theme.css. */
+:root {
+  --ink: #fff;
+  --muted: #e6d8ff;
+  --paper: #2a0f6b;
+  --paper2: #ffe66d;
+  --dark: #1f0b52;
+  --line: #7a55c9;
+  --orange: #ff3d9a;
+  --orange2: #ffd23a;
+  --serif: 'Fredoka', 'Trebuchet MS', sans-serif;
+  --sans: 'Nunito', 'DM Sans', Arial, sans-serif;
+  --cyan: #29b6e8;
+  --yellow: #ffd23a;
+  --pink: #ff3d9a;
+  --navy: #1f0b52;
+  --rainbow: repeating-linear-gradient(
+    115deg,
+    #29b6e8 0 46px,
+    #ffd23a 46px 92px,
+    #ff3d9a 92px 138px,
+    #8a5bf0 138px 184px
+  );
+  --purple: #6a1fb5;
+  --header-rainbow: linear-gradient(90deg, #29b6e8, #ffd23a, #ff3d9a, #8a5bf0);
+  --page-background: linear-gradient(160deg, #2a0f6b 0%, #6a1fb5 38%, #c2268f 72%, #ff6a3d 100%);
+  --surface-panel: #3a1d7a;
+  --surface-news: linear-gradient(#4a2399, #35187c);
+  --surface-form: linear-gradient(160deg, #7b2ff7, #d6249f);
+  --surface-band-cover: linear-gradient(135deg, #7b2ff7, #d6249f);
+  --surface-campus:
+    radial-gradient(circle at 8% 12%, #ffffff20 0 2px, transparent 3px) 0 0/34px 34px,
+    linear-gradient(145deg, #201052, #4b1688 58%, #76208e);
+  --surface-club-card: linear-gradient(155deg, #ffffff18, #ffffff09);
+  --field-ink: #2b2147;
+  --light-card-ink: #2b2147;
+  --light-card-muted: #5b5270;
+  --text-soft: #f1e8ff;
+  --christmas-gold: #f7d98b;
+  --christmas-text: #e9dff4;
+  --christmas-surface: linear-gradient(145deg, #261445, #111a35);
+}
