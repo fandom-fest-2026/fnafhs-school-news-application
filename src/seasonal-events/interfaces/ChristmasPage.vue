@@ -1,81 +1,91 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { christmasGallery } from '../infrastructure/specials-api'
-import type { GalleryMedia, Gallery } from '../domain/models'
+import { computed } from 'vue'
 import { useRemote } from '../../shared/application/useRemote'
-import { safeLink } from '../../shared/infrastructure/http'
-import LoadState from '../../shared/interfaces/LoadState.vue'
-import AppDialog from '../../shared/interfaces/AppDialog.vue'
-const { data, loading, error, reload } = useRemote<Gallery | null>(
-  (signal) => christmasGallery(signal),
+import { christmasAvailability } from '../infrastructure/specials-api'
+import type { SeasonalAvailability } from '../domain/availability'
+import ChristmasGallery from './ChristmasGallery.vue'
+
+const availability = useRemote<SeasonalAvailability | null>(
+  (signal) => christmasAvailability(signal),
   null,
 )
-const category = ref(''),
-  mode = ref<'photos' | 'videos'>('photos'),
-  selected = ref<GalleryMedia | null>(null)
-const media = computed(() => data.value?.[mode.value] || [])
-const categories = computed(() => [...new Set(media.value.map((item) => item.category))])
-const filtered = computed(() =>
-  media.value.filter((item) => !category.value || item.category === category.value),
+// Fail closed: only an explicit, successful false unlocks the gallery.
+const available = computed(
+  () =>
+    !availability.loading.value &&
+    !availability.error.value &&
+    availability.data.value?.isLocked === false,
 )
-function chooseMode(value: 'photos' | 'videos') {
-  mode.value = value
-  category.value = ''
-}
 </script>
 <template>
-  <section class="page christmas-page">
-    <span class="eyebrow">Recuerdos para compartir</span>
-    <h1>Una Navidad<br /><em>muy FNAFHS.</em></h1>
-    <p class="lead">Personajes, encuentros y momentos que hacen especial a nuestra comunidad.</p>
-    <LoadState :loading="loading" :error="error" @retry="reload"
-      ><div class="chips">
-        <button :class="{ selected: mode === 'photos' }" @click="chooseMode('photos')">
-          Galería de fotos</button
-        ><button :class="{ selected: mode === 'videos' }" @click="chooseMode('videos')">
-          Videos de la comunidad
-        </button>
-      </div>
-      <label class="gallery-filter"
-        >Explorar por categoría<select v-model="category">
-          <option value="">Todas las categorías</option>
-          <option v-for="item in categories" :key="item">{{ item }}</option>
-        </select></label
-      >
-      <div class="grid three gallery-grid">
-        <button
-          v-for="(item, index) in filtered"
-          :key="item.url"
-          class="paper gallery-card"
-          @click="selected = item"
-        >
-          <img
-            v-if="mode === 'photos'"
-            :src="safeLink(item.url)"
-            :alt="item.category + ' · Imagen ' + (index + 1)"
-            loading="lazy"
-            referrerpolicy="no-referrer"
-          /><span v-else class="video-cover" aria-hidden="true">▷</span
-          ><span class="card-kicker">{{ item.category }}</span
-          ><strong>{{ mode === 'photos' ? 'Ver imagen' : 'Reproducir video' }} ↗</strong>
-        </button>
-      </div>
-      <AppDialog v-if="selected" :title="selected.category" @request-close="selected = null"
-        ><div class="lightbox">
-          <img
-            v-if="mode === 'photos'"
-            :src="safeLink(selected.url)"
-            :alt="selected.category"
-            referrerpolicy="no-referrer"
-          /><video v-else :src="safeLink(selected.url)" controls playsinline preload="metadata" /><a
-            :href="safeLink(selected.url)"
-            class="button"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Abrir archivo original ↗</a
-          >
-        </div></AppDialog
-      ></LoadState
-    >
+  <ChristmasGallery v-if="available" />
+  <section
+    v-else
+    class="page christmas-page christmas-locked"
+    aria-labelledby="christmas-locked-title"
+  >
+    <span class="eyebrow">Especial de Navidad</span>
+    <div class="christmas-lock-emblem" aria-hidden="true">
+      <svg viewBox="0 0 100 120" fill="none">
+        <path
+          d="M25 51V32a25 25 0 0 1 50 0v19"
+          stroke="currentColor"
+          stroke-width="9"
+          stroke-linecap="round"
+        />
+        <rect x="12" y="49" width="76" height="60" rx="14" fill="currentColor" />
+        <circle cx="50" cy="74" r="7" fill="#241047" />
+        <path d="M50 78v12" stroke="#241047" stroke-width="6" stroke-linecap="round" />
+      </svg>
+    </div>
+    <h1 id="christmas-locked-title">Una sorpresa<br /><em>bajo llave.</em></h1>
+    <p class="lead">
+      {{
+        availability.data.value?.message ||
+        'Estamos preparando el especial de Navidad. Vuelve más adelante.'
+      }}
+    </p>
+    <p class="christmas-lock-note">El contenido todavía no está disponible.</p>
+    <p v-if="availability.error.value" class="small-text" role="status">
+      No pudimos comprobar la disponibilidad. El contenido permanece bloqueado.
+    </p>
+    <button v-if="availability.error.value" class="button quiet" @click="availability.reload">
+      Volver a comprobar
+    </button>
+    <RouterLink class="button yellow" to="/colegio">Volver al colegio ↗</RouterLink>
   </section>
 </template>
+<style scoped>
+.christmas-locked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  text-align: center;
+}
+.christmas-lock-emblem {
+  width: 125px;
+  height: 150px;
+  color: var(--christmas-gold);
+  margin: 12px auto 26px;
+  filter: drop-shadow(0 0 25px #f7d98b40);
+}
+.christmas-lock-emblem svg {
+  width: 100%;
+  height: 100%;
+}
+.christmas-locked h1 {
+  font-size: clamp(48px, 6vw, 78px);
+}
+.christmas-locked .lead {
+  max-width: 610px;
+}
+.christmas-lock-note {
+  color: var(--muted);
+  font-size: 14px;
+}
+.christmas-locked .button {
+  margin-top: 15px;
+}
+</style>

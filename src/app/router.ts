@@ -71,6 +71,16 @@ const router = createRouter({
       meta: { title: 'Clubes del colegio' },
     },
     {
+      path: '/kiosko',
+      component: () => import('../kiosk/interfaces/KioskPage.vue'),
+      meta: { title: 'Kiosko' },
+    },
+    {
+      path: '/kiosko/:slug',
+      component: () => import('../kiosk/interfaces/KioskPage.vue'),
+      meta: { title: 'Catálogo de la tienda' },
+    },
+    {
       path: '/navidad',
       component: () => import('../seasonal-events/interfaces/ChristmasPage.vue'),
       meta: { title: 'Especial Navidad' },
